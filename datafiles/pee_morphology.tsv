@@ -1,0 +1,98 @@
+Table 1: Morphology categorization of the evolution experiment. 															
+Population	Round	Predation	Smooth	Dark Circle	Abalone	Cauliflower	Small dot	Other	# of picture 	Note	Total	% Wild Type			Morphology Guide 
+Pop 1	1	yes	36						3		36	1.00			Smooth 
+Pop 2	1	yes	Too dense						2	too dense to count	0	#VALUE!			Dark Circle
+Pop 3	1	yes	26						1		26	1.00			Cauliflower
+Pop 4	1	yes	29						2		29	1.00			Small Dot
+Pop 5	1	yes	21						2		21	1.00			Abalone 
+Pop 6	1	yes	57						2		57	1.00			Micro dot (contamination in pop 10
+Pop 7	1	yes	42						2		42	1.00			
+Pop 8	1	yes	35						3		35	1.00			
+Pop 9	1	yes	56						3		56	1.00			
+Pop 10	1	yes	74						3		74	1.00			
+Pop 11	1	yes	NA							Not available in R1	0	#VALUE!			
+Control 1	1	no	38						2		38	1.00			
+Control 2	1	no	40						3		40	1.00			
+Control 3	1	no	Too dense						1	too dense to count 	0	#VALUE!			
+Control 4	1	no	29						2		29	1.00			
+Control 5	1	no	73						2		73	1.00			
+Pop 1	2	yes	101						2		101	1.00			
+Pop 2	2	yes	87						2		87	1.00			
+Pop 3	2	yes	98						2		98	1.00			
+Pop 4	2	yes	111						2		111	1.00			
+Pop 5	2	yes	105						2		105	1.00			
+Pop 6	2	yes	138						2		138	1.00			
+Pop 7	2	yes	116						2		116	1.00			
+Pop 8	2	yes	70						2		70	1.00			
+Pop 9	2	yes	115						2		115	1.00			
+Pop 10	2	yes	164						2		164	1.00			
+Pop 11	2	yes	NA						2	Not available in R2	0	#VALUE!			
+Control 1	2	no	52						2	Dense	52	1.00			
+Control 2	2	no	138						2		138	1.00			
+Control 3	2	no	101						2		101	1.00			
+Control 4	2	no	Too dense						2	Too dense to count	0	#VALUE!			
+Control 5	2	no	155						2		155	1.00			
+Pop 1	3	yes	7	2					5		9	0.78			
+Pop 2	3	yes	5	1					4		6	0.83			
+Pop 3	3	yes	4						3		4	1.00			
+Pop 4	3	yes	1						1		1	1.00			
+Pop 5	3	yes	3						2		3	1.00			
+Pop 6	3	yes	Missing							Missing	0	#VALUE!			
+Pop 7	3	yes	3						2		3	1.00			
+Pop 8	3	yes	9						7		9	1.00			
+Pop 9	3	yes	3	5					7		8	0.38			
+Pop 10	3	yes	10						6		10	1.00			
+Pop 11	3	yes	104						9		104	1.00			
+Control 1	3	no	Missing							Missing	0	#VALUE!			
+Control 2	3	no	112						7		112	1.00			
+Control 3	3	no	157						8		157	1.00			
+Control 4	3	no	127						11		127	1.00			
+Control 5	3	no	233						11		233	1.00			
+Pop 1	4	yes	346	361							707	0.49			
+Pop 2	4	yes	339	307							646	0.52			
+Pop 3	4	yes	225		62						287	0.78			
+Pop 4	4	yes	214	192	1	69	8				484	0.44			
+Pop 5	4	yes	201	195			6				402	0.50			
+Pop 6	4	yes	252	77			5				334	0.75			
+Pop 7	4	yes	205	199			8				412	0.50			
+Pop 8	4	yes	226	153			3				382	0.59			
+Pop 9	4	yes	77	352							429	0.18			
+Pop 10	4	yes	Missing							Missing 	0	#VALUE!			
+Pop 11	4	yes	Missing							Missing 	0	#VALUE!			
+Control 1	4	no	145	1							146	0.99			
+Control 2	4	no	324								324	1.00			
+Control 3	4	no	323								323	1.00			
+Control 4	4	no	392								392	1.00			
+Control 5	4	no	561								561	1.00			
+Pop 1	5	yes	58	205			2				265	0.22			
+Pop 2	5	yes	116	98		1	2				217	0.53			
+Pop 3	5	yes	63		73						136	0.46			
+Pop 4	5	yes	152	110			3				265	0.57			
+Pop 5	5	yes	112	154			1				267	0.42			
+Pop 6	5	yes	147	66							213	0.69			
+Pop 7	5	yes	120	92							212	0.57			
+Pop 8	5	yes	51	76							127	0.40			
+Pop 9	5	yes	21	139	2	3	1				166	0.13			
+Pop 10	5	yes	193	129							322	0.60			
+Pop 11	5	yes	167	7							174	0.96			
+Control 1	5	no	218								218	1.00			
+Control 2	5	no	155								155	1.00			
+Control 3	5	no	172								172	1.00			
+Control 4	5	no	165								165	1.00			
+Control 5	5	no	151								151	1.00			
+Pop 1	6	yes	30	134			1				165	0.18			
+Pop 2	6	yes	148	80		3	1				232	0.64			
+Pop 3	6	yes	158		135						293	0.54			
+Pop 4	6	yes									0	#DIV/0!			
+Pop 5	6	yes									0	#DIV/0!			
+Pop 6	6	yes									0	#DIV/0!			
+Pop 7	6	yes									0	#DIV/0!			
+Pop 8	6	yes									0	#DIV/0!			
+Pop 9	6	yes									0	#DIV/0!			
+Pop 10	6	yes									0	#DIV/0!			
+Pop 11	6	yes									0	#DIV/0!			
+Control 1	6	no	106								106	1.00			
+Control 2	6	no	98								98	1.00			
+Control 3	6	no	181								181	1.00			
+Control 4	6	no	178								178	1.00			
+Control 5	6	no	147								147	1.00			

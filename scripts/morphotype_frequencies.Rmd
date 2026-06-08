@@ -1,0 +1,169 @@
+---
+title: "Morphotype frequencies by population and round"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+
+knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = FALSE)
+library(tidyverse)
+
+```
+
+## Load data
+
+```{r load}
+raw <- read_tsv(
+  "../datafiles/pee_morphology.tsv",
+  skip = 1,
+  na = c("", "NA", "Too dense", "Missing")
+)
+```
+
+## Tidy and compute frequencies
+
+```{r tidy}
+morphotype_cols <- c("Smooth", "Dark Circle", "Abalone",
+                     "Cauliflower", "Small dot")
+
+long <- raw %>%
+  select(Population, Round, Predation, all_of(morphotype_cols)) %>%
+  pivot_longer(
+    cols = all_of(morphotype_cols),
+    names_to = "morphotype",
+    values_to = "count"
+  ) %>%
+  mutate(count = suppressWarnings(as.numeric(count)))
+
+freqs <- long %>%
+  group_by(Population, Round) %>%
+  mutate(total = sum(count, na.rm = TRUE)) %>%
+  ungroup() %>%
+  filter(total > 0) %>%
+  mutate(
+    freq = coalesce(count, 0) / total,
+    treatment = if_else(Predation == "yes", "predation", "control")
+  )
+```
+
+## Create pallettes
+
+```{r aesthetics}
+pop_levels     <- paste("Pop", 1:11)
+control_levels <- paste("Control", 1:5)
+
+pop_palette  <- colorRampPalette(c("#FCA082", "#67000D"))(length(pop_levels))
+ctrl_palette <- colorRampPalette(c("#9ECAE1", "#08306B"))(length(control_levels))
+pop_colours  <- setNames(c(pop_palette, ctrl_palette),
+                         c(pop_levels, control_levels))
+```
+
+## Plot 1 — Smooth frequency across rounds, one line per population
+
+```{r plot_smooth, fig.width = 8, fig.height = 5}
+smooth_freqs <- freqs %>%
+  filter(morphotype == "Smooth") %>%
+  mutate(Population = factor(Population,
+                             levels = c(pop_levels, control_levels)))
+
+p_smooth <- ggplot(smooth_freqs, aes(x = Round, y = freq,
+                                     group = Population, colour = Population)) +
+  geom_line(alpha = 0.8) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = pop_colours) +
+  scale_x_continuous(breaks = scales::breaks_width(1)) +
+  ylim(0, 1) +
+  labs(x = "Round", y = "Smooth frequency", colour = "Population") +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave("../figures/smooth_frequency.png", p_smooth,
+       width = 8, height = 5, dpi = 150)
+p_smooth
+```
+
+## Plot 2 — Dark Circle frequency across rounds, one line per population
+
+```{r plot_darkcircle, fig.width = 8, fig.height = 5}
+dc_freqs <- freqs %>%
+  filter(morphotype == "Dark Circle") %>%
+  mutate(Population = factor(Population,
+                             levels = c(pop_levels, control_levels)))
+
+p_dc <- ggplot(dc_freqs, aes(x = Round, y = freq,
+                             group = Population, colour = Population)) +
+  geom_line(alpha = 0.8) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = pop_colours) +
+  scale_x_continuous(breaks = scales::breaks_width(1)) +
+  ylim(0, 1) +
+  labs(x = "Round", y = "Dark Circle frequency", colour = "Population") +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave("../figures/darkcircle_frequency.png", p_dc,
+       width = 8, height = 5, dpi = 150)
+p_dc
+```
+
+## Plot 3 — Smooth and Dark Circle frequency over rounds
+
+```{r plot_smooth_dc, fig.width = 8, fig.height = 5}
+sd_freqs <- freqs %>%
+  filter(morphotype %in% c("Smooth", "Dark Circle")) %>%
+  mutate(Population = factor(Population,
+                             levels = c(pop_levels, control_levels)),
+         morphotype = factor(morphotype, levels = c("Smooth", "Dark Circle")))
+
+p_sd <- ggplot(sd_freqs, aes(x = Round, y = freq,
+                             group = interaction(Population, morphotype),
+                             colour = Population, linetype = morphotype,
+                             shape = morphotype)) +
+  geom_line(alpha = 0.8) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = pop_colours) +
+  scale_linetype_manual(values = c(Smooth = "solid", `Dark Circle` = "dashed")) +
+  scale_shape_manual(values = c(Smooth = 16, `Dark Circle` = 17)) +
+  scale_x_continuous(breaks = scales::breaks_width(1)) +
+  ylim(0, 1) +
+  labs(x = "Round", y = "Frequency",
+       colour = "Population", linetype = "Morphotype", shape = "Morphotype") +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave("../figures/smooth_darkcircle_frequency.png", p_sd,
+       width = 8, height = 5, dpi = 150)
+p_sd
+```
+
+## Plot 4 — all morphotype frequencies, one panel per population
+
+```{r plot_panels, fig.width = 10, fig.height = 7}
+observed_combos <- freqs %>%
+  group_by(Population, morphotype) %>%
+  filter(any(freq > 0)) %>%
+  ungroup() %>%
+  distinct(Population, morphotype)
+
+panel_freqs <- freqs %>%
+  semi_join(observed_combos, by = c("Population", "morphotype")) %>%
+  mutate(Population = factor(Population,
+                             levels = c(pop_levels, control_levels)),
+         morphotype = factor(morphotype, levels = morphotype_cols))
+
+p_panels <- ggplot(panel_freqs, aes(x = Round, y = freq,
+                                    group = morphotype, colour = morphotype)) +
+  geom_line(alpha = 0.8) +
+  geom_point(size = 1.8) +
+  facet_wrap(~ Population) +
+  scale_colour_brewer(palette = "Dark2") +
+  scale_x_continuous(breaks = scales::breaks_width(1)) +
+  ylim(0, 1) +
+  labs(x = "Round", y = "Frequency", colour = "Morphotype") +
+  theme_bw() +
+  theme(panel.grid = element_blank())
+
+ggsave("../figures/morphotypes_by_population.png", p_panels,
+       width = 10, height = 7, dpi = 150)
+p_panels
+```
